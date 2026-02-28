@@ -92,6 +92,7 @@ const MAPPING = {
   // Media icons
   'play.fill': 'play-arrow',
   'pause.fill': 'pause',
+  'photo.on.rectangle.angled': 'photo-library',
   // Social/Profile icons
   'star.fill': 'star',
   'mappin': 'place',

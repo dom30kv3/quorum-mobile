@@ -13,6 +13,7 @@ interface UserPanelProps {
   onOpenMiniApps: () => void;
   onOpenWallet: () => void;
   onOpenProfile: () => void;
+  onOpenPhotos: () => void;
   theme: any;
   bottomInset: number;
 }
@@ -26,6 +27,7 @@ export function UserPanel({
   onOpenMiniApps,
   onOpenWallet,
   onOpenProfile,
+  onOpenPhotos,
   theme,
   bottomInset,
 }: UserPanelProps) {
@@ -76,6 +78,13 @@ export function UserPanel({
           hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
         >
           <IconSymbol name="square.grid.2x2" color={theme.colors.textMuted} size={20} />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.panelIconButton}
+          onPress={onOpenPhotos}
+          hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
+        >
+          <IconSymbol name="photo.on.rectangle.angled" color={theme.colors.textMuted} size={18} />
         </TouchableOpacity>
         {/* <TouchableOpacity
           style={styles.panelIconButton}

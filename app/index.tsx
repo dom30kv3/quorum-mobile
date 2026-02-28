@@ -22,6 +22,7 @@ import SocialFeedModal from '@/components/SocialFeedModal';
 import SpaceModal from '@/components/SpaceModal';
 import SpaceSettingsModal from '@/components/SpaceSettingsModal';
 import { IconSymbol } from '@/components/ui/IconSymbol';
+import PhotoGalleryModal from '@/components/PhotoGalleryModal';
 import WalletModal from '@/components/WalletModal';
 import { useAuth, useWebSocket } from '@/context';
 import { useStorageAdapter } from '@/context/StorageContext';
@@ -94,6 +95,7 @@ export default function HomeScreen() {
   const [spaceModalVisible, setSpaceModalVisible] = useState(false);
   const [inviteModalVisible, setInviteModalVisible] = useState(false);
   const [spaceSettingsModalVisible, setSpaceSettingsModalVisible] = useState(false);
+  const [photoGalleryVisible, setPhotoGalleryVisible] = useState(false);
 
   const { theme, isDark } = useTheme();
   const insets = useSafeAreaInsets();
@@ -878,6 +880,7 @@ export default function HomeScreen() {
         socialFeedVisible={socialFeedVisible}
         onToggleSocialFeed={() => setSocialFeedVisible((prev) => !prev)}
         onOpenMiniApps={() => setMiniAppsModalVisible(true)}
+        onOpenPhotos={() => setPhotoGalleryVisible(true)}
         onOpenWallet={() => setWalletModalVisible(true)}
         onOpenProfile={() => setProfileModalVisible(true)}
         theme={theme}
@@ -887,6 +890,11 @@ export default function HomeScreen() {
       <WalletModal
         visible={walletModalVisible}
         onClose={() => setWalletModalVisible(false)}
+      />
+
+      <PhotoGalleryModal
+        visible={photoGalleryVisible}
+        onClose={() => setPhotoGalleryVisible(false)}
       />
 
       <ProfileModal
